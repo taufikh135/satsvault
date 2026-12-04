@@ -67,3 +67,12 @@ Tambahkan baris berikut:
 ```cron
 */10 * * * * curl -s -X POST -H "x-cron-secret: satsvault-cron-secret-ubah-di-vps" http://127.0.0.1:3001/api/cron/check-alerts > /dev/null 2>&1
 ```
+
+## 5. Konfigurasi GitHub Actions untuk Deploy Otomatis
+Tambahkan repository secrets berikut di **Settings → Secrets and variables → Actions** sebelum menjalankan workflow deploy:
+
+- `VPS_HOST`: alamat IP atau hostname VPS.
+- `VPS_USER`: username SSH di VPS.
+- `VPS_SSH_KEY`: private key SSH yang dapat digunakan untuk login ke VPS.
+
+Workflow akan memeriksa ketiga secret tersebut sebelum mencoba koneksi SSH dan menyebutkan nama secret yang belum diatur tanpa menampilkan nilainya.

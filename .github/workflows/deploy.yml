@@ -9,6 +9,20 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      - name: Validate deployment secrets
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          missing=()
+          [[ -n "$VPS_HOST" ]] || missing+=(VPS_HOST)
+          [[ -n "$VPS_USER" ]] || missing+=(VPS_USER)
+          [[ -n "$VPS_SSH_KEY" ]] || missing+=(VPS_SSH_KEY)
+          if (( ${#missing[@]} )); then
+            echo "::error::Missing required GitHub Actions secrets: ${missing[*]}. Configure them in the repository settings."
+            exit 1
+          fi
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
