@@ -409,14 +409,24 @@ export default function DashboardPage() {
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <div className="mt-1.5 flex items-center justify-between text-[11px] text-zinc-400">
+                    <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-zinc-400">
                       <span>
                         {alloc.isOnChain ? "On-chain: " : "Alokasi: "}
                         {formatBtcOrSats(
                           alloc.btc,
                           goal.displayUnit,
                           goal.hideBalances
-                        )}
+                        )}{" "}
+                        <span className="text-zinc-500">
+                          (≈{" "}
+                          {formatFiat(
+                            allocatedUsd,
+                            goal.preferredFiat,
+                            usdToIdr,
+                            goal.hideBalances
+                          )}
+                          )
+                        </span>
                       </span>
                       <span>
                         Target:{" "}

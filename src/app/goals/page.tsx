@@ -487,15 +487,27 @@ export default function GoalsAndDcaPage() {
                     </div>
 
                     <div className="mt-3">
-                      <div className="flex justify-between text-xs">
-                        <span className="font-mono text-zinc-200">
-                          {alloc.isOnChain ? "On-chain: " : ""}
-                          {formatBtcOrSats(
-                            alloc.btc,
-                            goal.displayUnit,
-                            goal.hideBalances
-                          )}
-                        </span>
+                      <div className="flex items-baseline justify-between gap-2 text-xs">
+                        <div>
+                          <span className="font-mono text-zinc-200">
+                            {alloc.isOnChain ? "On-chain: " : ""}
+                            {formatBtcOrSats(
+                              alloc.btc,
+                              goal.displayUnit,
+                              goal.hideBalances
+                            )}
+                          </span>
+                          <span className="ml-1.5 text-[11px] text-zinc-400">
+                            (≈{" "}
+                            {formatFiat(
+                              allocatedUsd,
+                              goal.preferredFiat,
+                              usdToIdr,
+                              goal.hideBalances
+                            )}
+                            )
+                          </span>
+                        </div>
                         <span className="font-mono font-semibold text-amber-400">
                           {pct.toFixed(1)}%
                         </span>
